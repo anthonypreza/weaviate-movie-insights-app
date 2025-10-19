@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MovieInsights</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="brand">MovieInsights</div>
+          <h1>Find your next favourite movie</h1>
+          <p>Powered by Weaviate semantic &amp; hybrid search</p>
+          <form id="search-form" class="search-form">
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search by title, keyword, actors..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Search</button>
+          </form>
+        </div>
+      </header>
+
+      <main>
+        <section class="results" aria-labelledby="results-title">
+          <div class="section-header">
+            <h2 id="results-title">Search Results</h2>
+            <div class="pager" id="pager"></div>
+          </div>
+          <div id="results-grid" class="card-grid empty-state">
+            <p>Start typing above to discover movies.</p>
+          </div>
+        </section>
+
+        <section class="rows" aria-labelledby="explore-title">
+          <h2 id="explore-title">Explore by Genre</h2>
+          <div id="explore-rows" class="row-container"></div>
+        </section>
+
+        <section class="recommend" aria-labelledby="recommend-title">
+          <div class="recommend-content">
+            <div>
+              <h2 id="recommend-title">Need a recommendation?</h2>
+              <p>
+                Describe the occasion and we will ask our RAG assistant to find the
+                perfect titles.
+              </p>
+              <form id="recommend-form" class="recommend-form">
+                <textarea
+                  id="recommend-input"
+                  rows="3"
+                  placeholder="e.g. Cozy Sunday afternoon with friends who love sci-fi"
+                  required
+                ></textarea>
+                <div class="actions">
+                  <button type="submit">Get Recommendation</button>
+                  <span id="recommend-status" role="status"></span>
+                </div>
+              </form>
+            </div>
+            <div class="recommend-output" id="recommend-output">
+              <p class="placeholder">Your personalised movie picks will appear here.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <small>Built with FastAPI &amp; Weaviate · Midnight Aurora demo UI</small>
+      </footer>
+    </div>
+
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" id="modal-close"></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close-button" aria-label="Close">&times;</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <template id="movie-card-template">
+      <article class="card">
+        <button class="card-body" type="button">
+          <h3 class="card-title"></h3>
+          <p class="card-meta"></p>
+          <p class="card-overview"></p>
+        </button>
+      </article>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
